@@ -1,0 +1,21 @@
+# Copyright 2026 Chainguard, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+# Read-only team membership for product-org-tools' pcl-terraform workflow. Its
+# apply job checks that whoever approved the pcl-terraform environment is a
+# member of the team that environment requires, by user ID, before it takes
+# any cloud credential.
+issuer: https://token.actions.githubusercontent.com
+# Only a job in the pcl-terraform environment of that repository.
+subject: repo:chainguard-sandbox/product-org-tools:environment:pcl-terraform
+claim_pattern:
+  # Only that workflow, from main.
+  job_workflow_ref: chainguard-sandbox/product-org-tools/\.github/workflows/pcl-terraform\.yaml@refs/heads/main
+  ref: refs/heads/main
+
+permissions:
+  members: read # list a team's members
+  metadata: read # required baseline permission for all GitHub API access
+
+repositories:
+  - product-org-tools
