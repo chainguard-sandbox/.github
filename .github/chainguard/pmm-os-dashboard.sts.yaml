@@ -1,0 +1,22 @@
+# Copyright 2026 Chainguard, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+# Read-only GitHub access for the PMM OS dashboard, a Cloud Run service
+# behind Identity-Aware Proxy that lists Pitch-bot's pull requests and the
+# weekly field drift issues in pmm-source for PMM and AI Solutions.
+# Service account: pmm-os-dashboard@pmm-os-ownr.iam.gserviceaccount.com
+# Deployed by: project-definitions/dev/pmm-os/iac/main.tf in chainguard-dev/infra
+
+issuer: https://accounts.google.com
+subject: "108635364744525650239"
+
+permissions:
+  # List Pitch-bot's pull requests
+  pull_requests: read
+  # List the field drift issues
+  issues: read
+  # Required baseline permission for all GitHub API access
+  metadata: read
+
+repositories:
+  - pmm-source
